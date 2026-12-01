@@ -1,0 +1,32 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\begin{document}
+\title{Sentiment Analysis of Hindi English Code Mixed Memes with Text and Image Features}
+\author{\IEEEauthorblockN{Arav Wahi, Payal Kaushik, Sahil Yadav, Pavani Tyagi, and Manya Choudhary}\\
+\IEEEauthorblockA{Team PJ-10, Bennett University}}
+\maketitle
+\begin{abstract}
+This paper studies sentiment analysis of Hindi-English code-mixed memes using text-only, image-only, and fused models. Results will be generated from saved evaluation files after the Memotion 3 dataset is available locally. We do not report unverified metrics.
+\end{abstract}
+\section{Introduction}
+Internet memes communicate sentiment through both caption text and visual context. We test whether combining these signals improves three-class sentiment classification for Hinglish memes.
+\section{Related Work}
+TODO: verify and cite the final sources before submission.
+\section{Dataset}
+Memotion 3 provides a Hinglish meme sentiment task with positive, neutral, and negative classes. TODO: insert verified split counts and data licence details from the processed dataset summary.
+\section{Method}
+We compare IndicBERT and XLM-R text features, frozen ResNet-18 image features, concatenation fusion, and cross-attention fusion. All initial experiments use cached frozen features to fit an Apple Silicon laptop with 8 GB memory.
+\section{Experiments}
+Models use class-weighted cross-entropy, early stopping on validation macro-F1, and three random seeds. Evaluation includes macro-F1, accuracy, confusion matrices, and a subset where text-only and image-only predictions disagree.
+\section{Results}
+TODO: generate this section from \texttt{results/tables/summary.csv} after real runs.
+\section{Explainability}
+Word importance is estimated with LIME and image importance with a hand-written Grad-CAM implementation over ResNet layer4.
+\section{Limitations}
+The script heuristic is not language identification. Frozen encoders may miss task-specific cues, and sarcasm can make sentiment labels ambiguous. Dataset-dependent claims must be supported by saved outputs.
+\section{Conclusion}
+This project provides a reproducible comparison of text, image, and fusion approaches for Hinglish meme sentiment analysis. Whether fusion improves performance remains an empirical question.
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{document}

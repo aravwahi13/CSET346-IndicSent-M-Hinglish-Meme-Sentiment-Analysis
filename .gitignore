@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+/.pycache/
+/.mplconfig/
+/.model_cache/
+*.py[cod]
+.DS_Store
+
+# Dataset and generated artifacts
+data/raw/
+data/processed/
+features/
+checkpoints/
+results/logs/
+docs/*.png
+
+# Keep folder placeholders, not downloaded data or cached models
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!features/.gitkeep
+!checkpoints/.gitkeep
+!results/logs/.gitkeep
+!docs/.gitkeep
+
+# Local configuration and secrets
+.env
+*.env
